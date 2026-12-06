@@ -1,0 +1,163 @@
+.rfloat {
+	position: fixed;
+	top: 90px;
+	right: 20px;
+	z-index: 10000;
+	width: 250px;
+	background: #1f2124;
+	color: #eee;
+	border-radius: 10px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+	font: 13px/1.4 Roboto, Arial, sans-serif;
+	text-align: left;
+}
+.rfloat * { box-sizing: border-box; }
+.rfloat svg,
+.rfloat-fab svg { display: block; }
+.rfloat .rfloat-collapse {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin: -2px 0 -2px auto;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	color: #fff;
+	cursor: pointer;
+}
+.rfloat .rfloat-collapse:hover { background: rgba(255, 255, 255, .18); }
+.rfloat .rfloat-preview .rfloat-device-name svg { width: 24px; height: 24px; }
+.rfloat .rfloat-device .rfloat-device-name { font-weight: 500; text-align: center; }
+.rfloat-device-state { display: flex; align-items: center; gap: 4px; }
+.rfloat-device-icon:empty { display: none; }
+/* The eye is the only state cue, so draw it a size up. */
+.rfloat .rfloat-device-icon svg { width: 20px; height: 20px; }
+.rfloat-fab {
+	position: fixed;
+	top: 90px;
+	right: 20px;
+	z-index: 10000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	background: #1f2124;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+	color: #fff;
+	cursor: pointer;
+	touch-action: none;
+}
+.rfloat-fab:hover { background: #93003c; }
+.rfloat-fab svg { width: 20px; height: 20px; }
+.rfloat-badge {
+	position: absolute;
+	bottom: -6px;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0 5px;
+	background: #5bc0de;
+	border-radius: 8px;
+	color: #08242d;
+	font: 600 10px/15px Roboto, Arial, sans-serif;
+}
+.rfloat-badge:empty { display: none; }
+.rfloat-head {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 12px;
+	background: #93003c;
+	border-radius: 10px 10px 0 0;
+	cursor: move;
+	user-select: none;
+	touch-action: none;
+	font-weight: 600;
+}
+.rfloat-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rfloat-body > * { flex-shrink: 0; }
+.rfloat-body { display: flex; flex-direction: column; gap: 12px; padding: 12px; max-height: calc(100vh - 60px); overflow-y: auto; }
+.rfloat-devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.rfloat .rfloat-device,
+.rfloat .rfloat-preview {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 8px 2px;
+	background: #34383c;
+	border: 0;
+	border-radius: 6px;
+	color: #eee;
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+.rfloat .rfloat-device.is-hidden { background: #26292c; color: #888; }
+/* No focus frames at all, whatever the editor's own button styles say. */
+.rfloat button,
+.rfloat button:focus,
+.rfloat button:focus-visible,
+.rfloat select:focus,
+.rfloat input:focus,
+button.rfloat-fab,
+button.rfloat-fab:focus,
+button.rfloat-fab:focus-visible {
+	border: 0 !important;
+	outline: 0 !important;
+}
+.rfloat button:focus,
+.rfloat button:focus-visible,
+.rfloat select:focus,
+.rfloat input:focus { box-shadow: none !important; }
+.rfloat .rfloat-device:disabled { opacity: .45; cursor: default; }
+.rfloat .rfloat-select,
+.rfloat .rfloat-input {
+	height: 32px;
+	padding: 4px 6px;
+	background: #111;
+	border: 0;
+	border-radius: 5px;
+	color: #fff;
+	font: inherit;
+}
+.rfloat .rfloat-select { width: 100%; }
+.rfloat .rfloat-preview:hover { background: #93003c; }
+.rfloat-preview-width { color: #bbb; font-size: 11px; }
+.rfloat .rfloat-preview:hover .rfloat-preview-width { color: #fff; }
+.rfloat-section {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: -6px;
+	color: #999;
+	font-size: 11px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+.rfloat .rfloat-gear {
+	display: flex;
+	padding: 2px;
+	background: transparent;
+	border: 0;
+	border-radius: 4px;
+	color: #bbb;
+	cursor: pointer;
+}
+.rfloat .rfloat-gear:hover,
+.rfloat .rfloat-gear[aria-expanded="true"] { background: #34383c; color: #fff; }
+.rfloat-settings { display: flex; flex-direction: column; gap: 8px; }
+.rfloat-slot { display: grid; grid-template-columns: 18px minmax(0, 1fr) 64px; align-items: center; gap: 6px; }
+.rfloat-slot-name { display: flex; }
+.rfloat .rfloat-slot .rfloat-select { font-size: 11px; }
+.rfloat .rfloat-slot .rfloat-input { width: 64px; }
+.rfloat-warning { grid-column: 2 / -1; color: #f0b849; font-size: 11px; }
+.rfloat-warning:empty,
+.rfloat-note:empty { display: none; }
+.rfloat-note { font-size: 11px; color: #999; }
